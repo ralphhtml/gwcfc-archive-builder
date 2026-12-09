@@ -1,7 +1,11 @@
 name: Hurricane Hunters radar archive
 
-# Draws the whole TC-RADAR archive once and uploads it. By hand, or by a push to trigger/tcradar.
+# Draws the whole TC-RADAR archive once and uploads it. By hand, by a push to trigger/tcradar, or every six hours
+# (it carries on where the last run stopped and does nothing once all of it is drawn). The parsing server ran this
+# every hour until Dec 9, 2026; its copy is switched off now (pi/units-off.txt in the site repository).
 on:
+  schedule:
+    - cron: "47 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
